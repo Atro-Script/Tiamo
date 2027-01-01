@@ -167,11 +167,10 @@ svg.g,svg.deco:not(.luz){filter:url(#boli)}
 (function(){var s=document.querySelector('.noche');function t(){s.classList.toggle('on')}s.addEventListener('click',t);s.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}})})();
 </script>
 </main>
-<audio id="cancion" src="cancion.mp3" loop preload="auto"></audio>
 <div id="intro">
 <canvas id="koi" aria-label="Dos peces koi nadando en círculo"></canvas>
 <pre id="code"></pre>
-<button id="abrir">Abrir mi carta ♫</button>
+<button id="abrir">Abrir mi carta ♡</button>
 </div>
 <style>
 #intro{position:fixed;inset:0;z-index:20;background:#05060c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px);transition:opacity .8s}
@@ -179,6 +178,15 @@ svg.g,svg.deco:not(.luz){filter:url(#boli)}
 #koi{width:min(100%,54vh);aspect-ratio:1}
 #code{margin:0;width:min(100%,420px);height:9.6em;overflow:hidden;box-sizing:content-box;padding:28px 12px 8px;border:1px solid #3a3f55;border-radius:12px;background:radial-gradient(circle,#ff5f57 4px,#0000 5px) 8px 8px/10px 10px no-repeat,radial-gradient(circle,#febc2e 4px,#0000 5px) 22px 8px/10px 10px no-repeat,radial-gradient(circle,#28c840 4px,#0000 5px) 36px 8px/10px 10px no-repeat,#141622;color:#c9d1f5;font:12px/1.6 monospace;white-space:pre-wrap}
 #abrir{font:700 24px Caveat,cursive;color:#fff;background:#c22f52;border:0;border-radius:30px;padding:8px 28px;cursor:pointer}
+#intro{height:100vh;height:100dvh;bottom:auto;overflow:hidden;justify-content:space-evenly;transition-duration:1.3s}
+#intro.fuera{transition:opacity 1.3s .2s,visibility 0s 1.5s}
+#koi{width:min(100%,52vh);width:min(100%,52dvh);height:auto;flex:none}
+#code{height:14.4em;font-size:clamp(11px,3.2vw,13px);flex:none}
+#abrir{min-height:52px;font-size:28px;animation:late 1.6s ease-in-out infinite;touch-action:manipulation}
+@keyframes late{50%{transform:scale(1.07);box-shadow:0 0 26px #ff5d82}}
+@media(max-height:640px){#code{display:none}}
+@media(max-width:480px){body{font-size:17px;padding:0}main{padding-left:34px;padding-right:12px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){#abrir{animation:none}}
 </style>
 <script>
 (function(){
@@ -198,6 +206,11 @@ for(n=0;n<80;n++){s=n/80;add(-.07*s,(n%2?1:-1)*(10+s*30),.7,1,2)}
 return P}
 var peces=[pez(['#f08a2c','#c9521a','#ffd78a','#fff3d0']),pez(['#d9dde8','#e8743a','#ffffff','#9fd0ff'])];
 var burb=[];for(var b=0;b<90;b++)burb.push([Math.random()*S,Math.random()*S,Math.random()*1.8+.4,Math.random()*6]);
+var cor=[],ini=null,boom=0;
+for(var h=0;h<700;h++){var q=Math.random()*6.283,k=h<450?1:Math.sqrt(Math.random());
+cor.push([16*Math.pow(Math.sin(q),3)*7*k,-(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))*7*k,Math.random()*S,Math.random()*S,Math.random()*.8+.2])}
+function corazon(ms){if(ini===null)ini=ms;var f=quieto?1:Math.min(1,Math.max(0,(ms-ini-600)/2600)),e=1-Math.pow(1-f,3),l=1+.07*Math.pow(Math.max(0,Math.sin(ms/190)),6)*f,g=boom?(ms-boom)/900:0;
+cor.forEach(function(p,n){var m=l+g*g*6*p[4],X=S/2+p[0]*m,Y=S/2+p[1]*m;x.globalAlpha=Math.max(0,(.35+.5*p[4])*(1-g));x.fillStyle=n%5?'#ff5d82':'#ffd0dc';x.fillRect(p[2]+(X-p[2])*e,p[3]+(Y-p[3])*e,2.6,2.6)})}
 function cuadro(ms){if(!vivo)return;var t=ms/1000;
 x.globalCompositeOperation='source-over';x.fillStyle='#05060c';x.fillRect(0,0,S,S);
 x.globalCompositeOperation='lighter';
@@ -206,16 +219,12 @@ for(var r=0;r<3;r++){var f=(t*.25+r/3)%1;x.globalAlpha=.12*(1-f);x.strokeStyle='
 peces.forEach(function(P,k){var th=t*.6+k*Math.PI;
 P.forEach(function(p){var a=th-p.s*1.75,R=215+p.w+Math.sin(t*4-p.s*5)*22*p.s*p.s;
 x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(S/2+R*Math.cos(a),S/2+R*Math.sin(a),p.r,0,7);x.fill()})});
-x.globalAlpha=1;if(!quieto)requestAnimationFrame(cuadro)}
+corazon(ms);x.globalAlpha=1;if(!quieto)requestAnimationFrame(cuadro)}
 requestAnimationFrame(cuadro);
 var txt='# para: mi amor\nfrom nosotros import amor\n\ntiempo = "1 año y 1 mes"\nmientras amor.crece():\n    elegirte(otra_vez=True)\n    cuidarte(con="paciencia")\n\nprint("Felix 2027, ti amo ♡")',j=0;
 if(quieto)pre.textContent=txt;else var tic=setInterval(function(){pre.textContent=txt.slice(0,++j)+'▌';pre.scrollTop=1e4;if(j>=txt.length)clearInterval(tic)},45);
 document.body.style.overflow='hidden';
-document.getElementById('abrir').onclick=function(){
-var au=document.getElementById('cancion');
-au.controls=true;au.style.cssText='position:fixed;left:10%;width:80%;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:10';
-function aviso(t){var p=document.createElement('div');p.textContent=t;p.style.cssText='position:fixed;left:10%;width:80%;bottom:70px;z-index:10;background:#c22f52;color:#fff;border-radius:12px;padding:4px 8px;text-align:center;font:14px sans-serif';document.body.appendChild(p)}
-au.play().catch(function(e){aviso(e.name==='NotAllowedError'?'Toca ▶ para escuchar la canción':'No se pudo cargar cancion.mp3 ('+e.name+')')});i.classList.add('fuera');document.body.style.overflow='';scrollTo(0,0);setTimeout(function(){vivo=false},900)};
+document.getElementById('abrir').onclick=function(){boom=performance.now();i.classList.add('fuera');document.body.style.overflow='';scrollTo(0,0);setTimeout(function(){vivo=false},1400)};
 })();
 </script>
 </body>
