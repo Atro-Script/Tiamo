@@ -212,7 +212,10 @@ var txt='# para: mi amor\nfrom nosotros import amor\n\ntiempo = "1 año y 1 mes"
 if(quieto)pre.textContent=txt;else var tic=setInterval(function(){pre.textContent=txt.slice(0,++j)+'▌';pre.scrollTop=1e4;if(j>=txt.length)clearInterval(tic)},45);
 document.body.style.overflow='hidden';
 document.getElementById('abrir').onclick=function(){
-document.getElementById('cancion').play().catch(function(){});i.classList.add('fuera');document.body.style.overflow='';scrollTo(0,0);setTimeout(function(){vivo=false},900)};
+var au=document.getElementById('cancion');
+au.controls=true;au.style.cssText='position:fixed;left:10%;width:80%;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:10';
+function aviso(t){var p=document.createElement('div');p.textContent=t;p.style.cssText='position:fixed;left:10%;width:80%;bottom:70px;z-index:10;background:#c22f52;color:#fff;border-radius:12px;padding:4px 8px;text-align:center;font:14px sans-serif';document.body.appendChild(p)}
+au.play().catch(function(e){aviso(e.name==='NotAllowedError'?'Toca ▶ para escuchar la canción':'No se pudo cargar cancion.mp3 ('+e.name+')')});i.classList.add('fuera');document.body.style.overflow='';scrollTo(0,0);setTimeout(function(){vivo=false},900)};
 })();
 </script>
 </body>
